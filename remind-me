@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Task 4 - To-Do List Application</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#0d6efd,#6f42c1);
+      font-family: Arial, sans-serif;
+    }
+
+    .todo-app{
+      background:white;
+      width:100%;
+      max-width:420px;
+      padding:28px 24px;
+      border-radius:14px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.25);
+      text-align:center;
+    }
+
+    h1{margin-bottom:16px}
+
+    .input-group{
+      display:flex;
+      gap:8px;
+    }
+
+    input{
+      flex:1;
+      padding:10px 12px;
+      font-size:15px;
+      border:1px solid #ccc;
+      border-radius:8px;
+    }
+
+    button{
+      padding:10px 16px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-size:15px;
+    }
+
+    .add-btn{
+      background:#0d6efd;
+      color:white;
+    }
+
+    ul{
+      list-style:none;
+      padding:0;
+      margin-top:20px;
+      text-align:left;
+    }
+
+    li{
+      background:#f2f4f8;
+      margin-bottom:10px;
+      padding:10px 12px;
+      border-radius:8px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .delete-btn{
+      background:#dc3545;
+      color:white;
+      font-size:13px;
+      padding:6px 10px;
+      border-radius:6px;
+    }
+
+    .empty{color:#666;margin-top:14px;font-size:14px}
+  </style>
+</head>
+<body>
+
+  <div class="todo-app">
+    <h1>To-Do List</h1>
+
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="Enter a new task">
+      <button class="add-btn" onclick="addTask()">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+    <div id="emptyText" class="empty">No tasks added yet.</div>
+  </div>
+
+  <script>
+    const taskInput = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+    const emptyText = document.getElementById("emptyText");
+
+    function addTask(){
+      const taskText = taskInput.value.trim();
+
+      if(taskText === ""){
+        alert("Please enter a task!");
+        return;
+      }
+
+      const li = document.createElement("li");
+      const span = document.createElement("span");
+      const deleteBtn = document.createElement("button");
+
+      span.textContent = taskText;
+      deleteBtn.textContent = "Delete";
+      deleteBtn.className = "delete-btn";
+
+      deleteBtn.onclick = function(){
+        taskList.removeChild(li);
+        checkEmpty();
+      };
+
+      li.appendChild(span);
+      li.appendChild(deleteBtn);
+      taskList.appendChild(li);
+
+      taskInput.value = "";
+      checkEmpty();
+    }
+
+    function checkEmpty(){
+      emptyText.style.display = taskList.children.length === 0 ? "block" : "none";
+    }
+  </script>
+
+</body>
+</html>
